@@ -17,7 +17,7 @@ if hl.plugin.hyprglass then
         brightness = 1.0,
         tint_color = 0x12121266,
     	blur_strength = 1,
-    	blur_iterations = 5,
+    	blur_iterations = 3,
     	refraction_strength = 1.0,
     	refraction_flow = 1.0,
     	refraction_spread = 5.0,

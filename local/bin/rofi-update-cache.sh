@@ -6,13 +6,16 @@ fd . "$SEARCH_DIR" \
     "$HOME/.config" \
     "$HOME/.local/bin" \
     --type f \
-    --exclude dotfiles \
+    --exclude Dotfiles \
+    --exclude fluxer \
+    --exclude zen \
     --exclude .git \
     --exclude .cache \
     --exclude node_modules \
     --exclude .mozilla \
     --exclude mnt \
-    --exclude '.config/hypr/old-modules' |
+    --exclude '.config/hypr/old-modules' \
+    --exclude '.config/vshypr-theme-manager' |
     awk '
 {
     full_path = $0
@@ -39,8 +42,8 @@ fd . "$SEARCH_DIR" \
     else if (ext ~ /^(xlsx|xls|ods|csv)$/) icon = "libreoffice-calc"
     else if (ext ~ /^(docx|doc|odt)$/) icon = "libreoffice-writer"
     else if (ext ~ /^(pptx|ppt|odp)$/) icon = "libreoffice-impress"
-    else if (ext ~ /^(txt|md|json|yaml|conf|ini)$/) icon = "text-x-generic"
-    else if (ext ~ /^(sh|py|js|cpp|rs|go)$/) icon = "text-x-script"
+    else if (ext ~ /^(txt|md|json|jsonc|yaml|conf|css|ini)$/) icon = "text-x-generic"
+    else if (ext ~ /^(sh|py|js|cpp|rs|go|lua)$/) icon = "text-x-script"
 
     display_text = filename "  <span weight=\"light\" size=\"small\" alpha=\"50%\">" dir_path "</span>"
     print full_path "\x00display\x1f" display_text "\x1ficon\x1f" icon

@@ -28,18 +28,9 @@ fi
 echo "🧼 Cleaning AUR build cache..."
 yay -Sc --noconfirm
 
-# 6. Check for Failed Systemd Services
-echo "🔍 Checking for failed services..."
-failed_services=$(systemctl --failed --quiet)
-if [[ -z "$failed_services" ]]; then
-    echo "✅ All systemd services are healthy."
-else
-    systemctl --failed
-fi
-
-# 7. Reboot Check
+# 6. Reboot Check
 echo "🛡️  Checking if a reboot is required..."
-if [[ -f /var/run/reboot-required ]] || [[ $(uname -r) != $(pacman -Q linux-cachyos | awk '{print $2}' | sed 's/.arch/-cachyos/')* ]]; then
+if [[ -f /var/run/reboot-required ]] || [[ ! -d "/usr/lib/modules/$(uname -r)" ]]; then
     REBOOT_NEEDED=true
     echo "⚠️  NOTE: A kernel update was detected. Please REBOOT soon."
 else
@@ -51,7 +42,7 @@ echo ""
 echo "--- ✨ System is Clean and Up-to-Date! ---"
 echo ""
 
-# 8. The Success Chime
+# 7. The Success Chime
 # Using 'paplay' (standard in Plasma) to play a system sound
 if [ -f /usr/share/sounds/freedesktop/stereo/complete.oga ]; then
     paplay /usr/share/sounds/freedesktop/stereo/complete.oga

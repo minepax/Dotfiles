@@ -14,6 +14,7 @@
     background: transparent;
 }
 
+
 /* CONTROL CENTER ------------------------------------------------------------------------ */
 
 .control-center {
@@ -25,17 +26,14 @@
     background-color: var(--cc-bg);
 }
 
-/* Notifications  */
+/* Notifications */
+
 .control-center .notification-row .notification-background,
 .control-center .notification-row .notification-background .notification.critical {
     margin: 4px 0px;
     border: 1px solid var(--noti-border-color);
     border-radius: 8px;
     background-color: rgb(var(--noti-bg));
-}
-
-.notification-icon {
-    background: black;
 }
 
 .control-center .notification-row .notification-background .notification .notification-content {
@@ -67,18 +65,6 @@
   color: transparent;
 }
 
-.summary {
-    font-family: "SF Pro Display";
-    font-weight: 700;
-    font-size: 1.1rem;
-}
-
-.body {
-    font-family: "SF Pro Display";
-    font-weight: 300;
-    font-size: 0.9rem;
-}
-
 /* Notifications expanded-group */
 
 .notification-group {
@@ -103,6 +89,7 @@
     border-radius: 6px;
     background-color: rgb(var(--noti-bg));
 }
+
 
 /* WIDGETS --------------------------------------------------------------------------- */
 
@@ -133,7 +120,6 @@
     font-weight: 700;
 }
 
-
 /* Do not disturb */
 
 .widget-dnd {
@@ -163,7 +149,6 @@
 .widget-dnd>switch:checked slider {
     background: var(--text-color);
 }
-
 
 /* Mpris player */
 
