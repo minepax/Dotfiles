@@ -59,13 +59,24 @@
     background-color: var(--bg-selected);
 }
 
-/* Making the close button transparent because its abundant */
 .control-center .notification-row .notification-background .close-button {
     color: transparent;
 }
 
 .notification-group .close-button {
   color: transparent;
+}
+
+.summary {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.body {
+    font-family: "SF Pro Display";
+    font-weight: 300;
+    font-size: 0.9rem;
 }
 
 /* Notifications expanded-group */
