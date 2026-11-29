@@ -1,0 +1,17 @@
+:root {
+    --cc-bg: rgba(18, 18, 18, 0.5);
+    --noti-border-color: #444444;
+    --noti-bg: 18, 18, 18;
+    --noti-bg-alpha: 0.5;
+    --noti-bg-darker: #121212;
+    --noti-bg-hover: #26262680;
+    --noti-bg-focus: #44444480;
+    --noti-close-bg: #26262680;
+    --noti-close-bg-hover: #31313180;
+    --text-color: #e4e4e4;
+    --text-color-disabled: #e4e4e480;
+    --bg-selected: #d8d8d8;
+}
+
+@import './styles/central_control.css';
+@import './styles/notifications.css';

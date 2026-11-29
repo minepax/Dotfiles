@@ -1,0 +1,74 @@
+    OpenRGB v0.9+ (git2035)
+    Commit: 1e1fb09821ae8f3580730600cdc960472b27085b from 2026-07-05 17:20:39 -0500
+    Launched: 20260927_110954
+====================================================================================================
+
+52    |Info:    [ResourceManager] Saving detector settings
+53    |Info:    [ResourceManager] Initializing HID interfaces: Success
+53    |Info:    ------------------------------------------------------
+53    |Info:    |               Start device detection               |
+53    |Info:    ------------------------------------------------------
+55    |Info:    ------------------------------------------------------
+55    |Info:    |             Detecting I2C interfaces               |
+55    |Info:    ------------------------------------------------------
+55    |Info:    [ResourceManager] Registering I2C interface: Synopsys DesignWare I2C adapter (/dev/i2c-3) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [i2c_smbus_linux] Failed to read i2c device PCI device ID
+55    |Info:    [ResourceManager] Registering I2C interface: AUX USBC2/DDI TC2/PHY TC2 (/dev/i2c-20) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [ResourceManager] Registering I2C interface: ENEK5130:00 (/dev/i2c-ENEK5130:00) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus tc1 (/dev/i2c-10) Device 8086:7D67 Subsystem: 1025:1830
+55    |Info:    [ResourceManager] Registering I2C interface: Synopsys DesignWare I2C adapter (/dev/i2c-1) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [i2c_smbus_linux] Failed to read i2c device PCI device ID
+55    |Info:    [ResourceManager] Registering I2C interface: AUX USBC1/DDI TC1/PHY TC1 (/dev/i2c-19) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [ResourceManager] Registering I2C interface: NVIDIA i2c adapter 5 at 1:00.0
+ (/dev/i2c-17) Device 10DE:2F58 Subsystem: 1025:1830
+55    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus dpd (/dev/i2c-8) Device 8086:7D67 Subsystem: 1025:1830
+55    |Info:    [ResourceManager] Registering I2C interface: FTCS1012:00 (/dev/i2c-FTCS1012:00) Device 0000:0000 Subsystem: 0000:0000
+55    |Info:    [ResourceManager] Registering I2C interface: NVIDIA i2c adapter 3 at 1:00.0
+ (/dev/i2c-15) Device 10DE:2F58 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus dpb (/dev/i2c-6) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus tc4 (/dev/i2c-13) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: Synopsys DesignWare I2C adapter (/dev/i2c-4) Device 0000:0000 Subsystem: 0000:0000
+56    |Info:    [ResourceManager] Registering I2C interface: SMBus I801 adapter at 0000:80:1f.4 (/dev/i2c-21) Device 8086:7F23 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus tc2 (/dev/i2c-11) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: Synopsys DesignWare I2C adapter (/dev/i2c-2) Device 0000:0000 Subsystem: 0000:0000
+56    |Info:    [ResourceManager] Registering I2C interface: Synopsys DesignWare I2C adapter (/dev/i2c-0) Device 0000:0000 Subsystem: 0000:0000
+56    |Info:    [i2c_smbus_linux] Failed to read i2c device PCI device ID
+56    |Info:    [ResourceManager] Registering I2C interface: AUX A/DDI A/PHY A (/dev/i2c-18) Device 0000:0000 Subsystem: 0000:0000
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus dpe (/dev/i2c-9) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: 1025174B:00 (/dev/i2c-1025174B:00) Device 0000:0000 Subsystem: 0000:0000
+56    |Info:    [ResourceManager] Registering I2C interface: NVIDIA i2c adapter 4 at 1:00.0
+ (/dev/i2c-16) Device 10DE:2F58 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus dpc (/dev/i2c-7) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: NVIDIA i2c adapter 1 at 1:00.0
+ (/dev/i2c-14) Device 10DE:2F58 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus dpa (/dev/i2c-5) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    [ResourceManager] Registering I2C interface: i915 gmbus tc3 (/dev/i2c-12) Device 8086:7D67 Subsystem: 1025:1830
+56    |Info:    ------------------------------------------------------
+56    |Info:    |               Detecting I2C devices                |
+56    |Info:    ------------------------------------------------------
+598   |Info:    ------------------------------------------------------
+598   |Info:    |            Detecting I2C DIMM modules              |
+598   |Info:    ------------------------------------------------------
+685   |Info:    [ResourceManager] Detected occupied slot 2, bus 13, type Û˙USHâ˚HÉ«HÉÏHãnHâ;HãvHçUHÉ˝w2HÖÌtˇßÀ
+775   |Info:    [ResourceManager] Detected occupied slot 4, bus 13, type Û˙USHâ˚HÉ«HÉÏHãnHâ;HãvHçUHÉ˝w2HÖÌtˇßÀ
+775   |Info:    ------------------------------------------------------
+775   |Info:    |               Detecting I2C PCI devices            |
+775   |Info:    ------------------------------------------------------
+775   |Info:    ------------------------------------------------------
+775   |Info:    |               Detecting HID devices                |
+775   |Info:    ------------------------------------------------------
+776   |Info:    [EVision Keyboard 320F:5000] Registering RGB controller
+776   |Info:    ------------------------------------------------------
+776   |Info:    |            Detecting libusb HID devices            |
+776   |Info:    ------------------------------------------------------
+785   |Info:    ------------------------------------------------------
+785   |Info:    |              Detecting other devices               |
+785   |Info:    ------------------------------------------------------
+797   |Info:    [ResourceManager] Calling Post-detection callbacks
+797   |Info:    ------------------------------------------------------
+797   |Info:    |                Detection completed                 |
+797   |Info:    ------------------------------------------------------
+797   |Dialog:  <h2>Warning:</h2><p>One or more I2C/SMBus interfaces failed to initialize.</p><p>Depending on which interfaces failed to initialize, some RGB DRAM modules, some motherboards' onboard RGB lighting, and RGB graphics cards may not be available in OpenRGB.</p><p>On Linux, this is usually because the i2c-dev module is not loaded.</p><p>For OpenRGB to access these devices, you must load the i2c-dev module along with the correct I2C driver module for your motherboard. This is usually i2c-piix4 for AMD systems and i2c-i801 for Intel systems.</p><p>If you are not using any of the devices listed above, you can safely ignore this message.</p>
+31309 |Info:    [ProfileManager] Profile loading: FAILED! for EVision Keyboard 320F:5000 @ HID: /dev/hidraw1
+34219 |Info:    [ProfileManager] Profile loading: FAILED! for EVision Keyboard 320F:5000 @ HID: /dev/hidraw1
+34369 |Info:    [ProfileManager] Profile loading: FAILED! for EVision Keyboard 320F:5000 @ HID: /dev/hidraw1

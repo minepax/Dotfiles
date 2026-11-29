@@ -1,0 +1,11 @@
+[Unit]
+Description=Predator Sense Hotkey Listener
+After=graphical-session.target
+
+[Service]
+ExecStart=/opt/predator-sense/predator-sense-hotkey
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,212 @@
+* {
+    font-family: "SF Pro Display";
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    all: unset;
+    margin: 0;
+    padding: 0;
+    transition-duration: 150ms;
+}
+
+/* Avoid 'annoying' backgroud */
+.blank-window {
+    background: transparent;
+}
+
+/* CONTROL CENTER ------------------------------------------------------------------------ */
+
+.control-center {
+    margin: 32px;
+    padding: 24px;
+    color: var(--text-color);
+    border: 1px solid var(--noti-border-color);
+    border-radius: 12px;
+    background-color: var(--cc-bg);
+}
+
+/* Notifications  */
+.control-center .notification-row .notification-background,
+.control-center .notification-row .notification-background .notification.critical {
+    margin: 4px 0px;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 8px;
+    background-color: rgb(var(--noti-bg));
+}
+
+.notification-icon {
+    background: black;
+}
+
+.control-center .notification-row .notification-background .notification .notification-content {
+    padding: 12px;
+}
+
+.control-center .notification-row .notification-background .notification>*:last-child>* {
+    min-height: 2rem;
+}
+
+.control-center .notification-row .notification-background .notification>*:last-child>* .notification-action {
+    border-radius: 6px;
+    margin: 6px;
+}
+
+.control-center .notification-row .notification-background .notification>*:last-child>* .notification-action:hover {
+    background-color: var(--bg-selected);
+}
+
+.control-center .notification-row .notification-background .notification>*:last-child>* .notification-action:active {
+    background-color: var(--bg-selected);
+}
+
+/* Making the close button transparent because its abundant */
+.control-center .notification-row .notification-background .close-button {
+    color: transparent;
+}
+
+.notification-group .close-button {
+  color: transparent;
+}
+
+/* Notifications expanded-group */
+
+.notification-group {
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 8px;
+    background-color: var(--cc-bg);
+}
+
+.notification-group-headers {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    margin: 2px;
+    padding: 4px;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 6px;
+    background-color: rgb(var(--noti-bg));
+}
+
+/* WIDGETS --------------------------------------------------------------------------- */
+
+/* Notification clear button */
+
+.widget-title {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-top: 12px;
+}
+
+.widget-title button {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    padding: 2px 16px;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 6px;
+    background: var(--cc-bg);
+}
+
+.widget-title button:hover {
+    background: var(--noti-bg-hover);
+}
+
+.widget-notifications label {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+}
+
+
+/* Do not disturb */
+
+.widget-dnd {
+    font-family: "SF Pro Display";
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 12px 0px;
+}
+
+.widget-dnd>switch {
+    font-size: initial;
+    padding: 2px;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 100px;
+    background: var(--cc-bg);
+}
+
+.widget-dnd>switch:hover {
+    background: var(--noti-bg-hover);
+}
+
+.widget-dnd>switch slider {
+    border-radius: 50%;
+    background: var(--text-color-disabled);
+}
+
+.widget-dnd>switch:checked slider {
+    background: var(--text-color);
+}
+
+
+/* Mpris player */
+
+.widget-mpris {
+    background: transparent;
+}
+
+.widget-mpris .widget-mpris-player {
+    border: 1px solid var(--noti-border-color);
+    border-radius: 8px;
+    background-color: rgb(var(--noti-bg));
+}
+
+.widget-mpris .widget-mpris-player picture.mpris-background {
+    filter: blur(12px) brightness(25%);
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-album-art {
+    border-radius: 8px;
+    margin: 12px 0 0 12px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-title {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin: 12px 12px 0 0;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle {
+    font-family: "SF Pro Display";
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-right: 12px;
+    color: var(--text-color);
+}
+
+.widget-mpris .widget-mpris-player button {
+    all: unset;
+    margin: 12px;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    color: var(--text-color);
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: border 150ms ease, background-color 150ms ease;
+}
+
+.widget-mpris .widget-mpris-player button:hover {
+    border: 1px solid var(--noti-border-color);
+    background-color: var(--noti-bg-hover);
+}
+
+.widget-mpris .widget-mpris-player button:disabled {
+    color: var(--text-color-disabled);
+}

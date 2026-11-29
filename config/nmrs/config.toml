@@ -1,0 +1,41 @@
+[appearance]
+theme = "Mahesh's Theme"
+light_theme = "nmrs Light"
+dark_theme = "Mahesh's Theme"
+font_family = "SF Pro Display 600"
+font_size = 16.0
+radius = 8.0
+opacity = 0.0
+density = "comfortable"
+
+[layout]
+mode = "sidebar"
+pages = [
+    "wifi",
+    "ethernet",
+    "vpn",
+    "bluetooth",
+    "profiles",
+    "network",
+    "appearance",
+]
+width = 920.0
+height = 620.0
+floating = false
+
+[wifi]
+signal = "icon"
+show_band = true
+show_bssid = true
+show_security = true
+min_strength = 0
+sort = "signal"
+scan_on_open = true
+
+[devices]
+show_virtual = false
+
+[behavior]
+close_on_connect = false
+close_on_escape = true
+confirm_forget = true
