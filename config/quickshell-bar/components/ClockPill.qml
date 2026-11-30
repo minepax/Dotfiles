@@ -9,7 +9,7 @@ Rectangle {
 
   SystemClock {
     id: clock
-    precision: SystemClock.Seconds
+    precision: SystemClock.Minutes
   }
 
   readonly property string timezoneLabel: {
@@ -26,7 +26,6 @@ Rectangle {
 
   Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
   Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
-  Behavior on implicitWidth { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
   MouseArea {
     anchors.fill: parent
@@ -52,7 +51,7 @@ Rectangle {
       pixelSize: 14
     }
     color: "#e4e4e4"
-    text: Qt.formatDateTime(clock.date, "hh:mm:ss A")
+    text: Qt.formatDateTime(clock.date, "hh:mm A")
   }
 
   PopupWindow {
