@@ -20,10 +20,10 @@ done
 # Build menu options based on dock/power state
 if [[ "$AC_ONLINE" == "1" ]]; then
     # Plugged in: Show Balanced and Performance (hide Eco)
-    CHOSEN=$(printf "%s\n%s" "$BAL_OPTION" "$PERF_OPTION" | rofi -dmenu -no-show-icons -p "Power Profiles" -theme-str 'window { width: 20ch; } mainbox { children: [ "textbox-title", "listview" ]; } textbox-title { content: "Power Profiles"; }')
+    CHOSEN=$(printf "%s\n%s" "$BAL_OPTION" "$PERF_OPTION" | rofi -dmenu -no-show-icons -theme-str 'window { width: 20ch; } mainbox { children: [ "textbox-title", "listview" ]; } textbox-title { content: "Power Profiles"; }')
 else
     # On battery: Show Eco and Balanced (hide Performance)
-    CHOSEN=$(printf "%s\n%s" "$ECO_OPTION" "$BAL_OPTION" | rofi -dmenu -no-show-icons -theme-str 'window { width: 20ch; } mainbox { children: [ "listview" ]; }')
+    CHOSEN=$(printf "%s\n%s" "$ECO_OPTION" "$BAL_OPTION" | rofi -dmenu -no-show-icons -theme-str 'window { width: 20ch; } mainbox { children: [ "textbox-title", "listview" ]; } textbox-title { content: "Power Profiles"; }')
 fi
 
 # Function to write the new Lua file and hot-reload Hyprland

@@ -25,6 +25,7 @@ CHOICE=$(echo -e "$OPTIONS" | rofi -dmenu -no-show-icons -theme-str '
 
     element {
         padding: 50px;
+        border-radius: 12px;
     }
 
     element-text {
