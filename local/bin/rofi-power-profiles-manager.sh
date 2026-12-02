@@ -57,19 +57,16 @@ apply_plugged_display() {
 case "$CHOSEN" in
 "$ECO_OPTION")
     powerprofilesctl set power-saver
-    echo low-power | sudo tee /sys/firmware/acpi/platform_profile >/dev/null
     write_lua "$ECO"
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Eco Mode" -i battery-low
     ;;
 "$BAL_OPTION")
     powerprofilesctl set balanced
-    echo balanced | sudo tee /sys/firmware/acpi/platform_profile >/dev/null
     apply_plugged_display
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Balanced Mode" -i battery-medium
     ;;
 "$PERF_OPTION")
     powerprofilesctl set performance
-    echo balanced-performance | sudo tee /sys/firmware/acpi/platform_profile >/dev/null
     apply_plugged_display
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Performance Mode" -i battery-full
     ;;

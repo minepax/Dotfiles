@@ -5,6 +5,7 @@
 terminal = "kitty"
 fileManager = "nautilus"
 browser = "zen-browser"
+systemMonitor = "missioncenter"
 appMenu = "pkill rofi || rofi -show combi -combi-modi 'drun' -modi combi -threads 4 -mem-cache-size 32 -theme-str 'window { width: 34ch; } mainbox { children: [ textbox-title, inputbar, listview ]; } textbox-title { content: \"Apps\"; }' -theme-str 'entry { placeholder: \"Search Apps...\"; }'"
 fileSearch =
 	"pkill rofi || rofi -show combi -combi-modi 'files:~/.local/bin/rofi-file-search.sh' -modi combi -threads 4 -mem-cache-size 32 -theme-str 'mainbox { children: [ textbox-title, inputbar, listview ]; } textbox-title { content: \"Files\"; }' -theme-str 'entry { placeholder: \"Search Files...\"; }'"
