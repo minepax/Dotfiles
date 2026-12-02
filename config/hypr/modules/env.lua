@@ -10,7 +10,6 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("SDL_VIDEODRIVER", "wayland")
 hl.env("CLUTTER_BACKEND", "wayland")
-hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 -- XDG
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
@@ -34,3 +33,6 @@ hl.env("XDG_SCREENSHOTS_DIR", "$HOME/Pictures/Screenshots")
 
 --MangoHUD
 hl.env("MANGOHUD_DLYSM", "1")
+
+
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
