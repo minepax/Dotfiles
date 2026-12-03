@@ -3,6 +3,7 @@
 INTERNAL="desc:AU Optronics B160QAN03.Y"
 EXTERNAL="HDMI-A-1"
 CONFIG_FILE="$HOME/.config/hypr/displays_dynamic.lua"
+BRIGHTNESS_STATE="$HOME/.cache/power_profile_brightness"
 
 ECO_OPTION="Eco"
 BAL_OPTION="Balanced"
@@ -35,6 +36,72 @@ EOF
     hyprctl reload
 }
 
+# sysw VALUE FILE...  (root write; skips missing files; one sudo call)
+# Needs the same NOPASSWD tee rule as the other sudo -n tee calls below.
+# Errors are silenced, so verify the values actually changed.
+sysw() {
+    local val="$1" f
+    shift
+    local -a files=()
+    for f in "$@"; do
+        [[ -e "$f" ]] && files+=("$f")
+    done
+    ((${#files[@]})) && echo "$val" | sudo -n tee "${files[@]}" >/dev/null 2>&1
+    return 0
+}
+
+set_gpu_power() {
+    local mode="$1" # "auto" or "on"
+    for dev in /sys/bus/pci/devices/0000:01:00.0/power/control /sys/bus/pci/devices/0000:01:00.1/power/control; do
+        if [[ -e "$dev" ]]; then
+            echo "$mode" | sudo -n tee "$dev" >/dev/null 2>&1 || true
+        fi
+    done
+}
+
+set_cpu_epp() {
+    local epp="$1"
+    for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do
+        # was [[ -w ]], which is false for a normal user on root-owned sysfs files
+        if [[ -e "$f" ]]; then
+            echo "$epp" | sudo -n tee "$f" >/dev/null 2>&1 || true
+        fi
+    done
+}
+
+# Eco-only extras. Everything except no_turbo is safe to leave on in every profile.
+apply_eco_tunables() {
+    sysw 1 /sys/devices/system/cpu/intel_pstate/no_turbo        # no boost bursts
+    sysw powersupersave /sys/module/pcie_aspm/parameters/policy # L1 substates (NVMe, Wi-Fi...); drop if you see stalls
+    sysw auto /sys/bus/pci/devices/*/power/control              # PCI runtime PM (exclude a device if it misbehaves)
+    sysw 1 /sys/module/snd_hda_intel/parameters/power_save      # audio codec sleeps when idle
+}
+
+restore_tunables() {
+    sysw 0 /sys/devices/system/cpu/intel_pstate/no_turbo
+}
+
+apply_eco_brightness() {
+    if command -v brightnessctl >/dev/null 2>&1; then
+        mkdir -p "$(dirname "$BRIGHTNESS_STATE")"
+        if [[ ! -f "$BRIGHTNESS_STATE" ]]; then
+            brightnessctl g >"$BRIGHTNESS_STATE" 2>/dev/null || true
+        fi
+        brightnessctl s 35% >/dev/null 2>&1 || true
+    fi
+}
+
+restore_brightness() {
+    if command -v brightnessctl >/dev/null 2>&1 && [[ -f "$BRIGHTNESS_STATE" ]]; then
+        local saved
+        saved=$(cat "$BRIGHTNESS_STATE" 2>/dev/null)
+        if [[ -n "$saved" ]]; then
+            brightnessctl s "$saved" >/dev/null 2>&1 || true
+        fi
+        rm -f "$BRIGHTNESS_STATE"
+    fi
+}
+
 ECO="
 hl.monitor({ output = \"$EXTERNAL\", disabled = true })
 hl.monitor({ output = \"$INTERNAL\", mode = \"2560x1600@60\", position = \"0x0\", scale = 1.25 })
@@ -57,16 +124,36 @@ apply_plugged_display() {
 case "$CHOSEN" in
 "$ECO_OPTION")
     powerprofilesctl set power-saver
+    echo low-power | sudo -n tee /sys/firmware/acpi/platform_profile >/dev/null 2>&1 || true
+    set_cpu_epp "power"
+    set_gpu_power "auto"
+    apply_eco_tunables
+    apply_eco_brightness
     write_lua "$ECO"
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Eco Mode" -i battery-low
     ;;
 "$BAL_OPTION")
     powerprofilesctl set balanced
+    echo balanced | sudo -n tee /sys/firmware/acpi/platform_profile >/dev/null 2>&1 || true
+    set_cpu_epp "balance_performance"
+    # Only force the dGPU on when plugged in; on battery let it suspend
+    if [[ "$AC_ONLINE" == "1" ]]; then
+        set_gpu_power "on"
+    else
+        set_gpu_power "auto"
+    fi
+    restore_tunables
+    restore_brightness
     apply_plugged_display
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Balanced Mode" -i battery-medium
     ;;
 "$PERF_OPTION")
     powerprofilesctl set performance
+    echo balanced-performance | sudo -n tee /sys/firmware/acpi/platform_profile >/dev/null 2>&1 || true
+    set_cpu_epp "performance"
+    set_gpu_power "on"
+    restore_tunables
+    restore_brightness
     apply_plugged_display
     notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Performance Mode" -i battery-full
     ;;
