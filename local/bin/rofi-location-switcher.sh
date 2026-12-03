@@ -22,4 +22,4 @@ rm -f "$CACHE_FILE"
 # Refresh Waybar
 pkill -USR2 waybar
 
-notify-send -a "Weather" "Location Updated" "Tracking weather for $(cat $STATE_FILE)"
+notify-send -a "Weather Script" "Location Updated" "Tracking weather for $(cat $STATE_FILE)"

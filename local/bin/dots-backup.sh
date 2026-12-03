@@ -46,10 +46,10 @@ git add .
 # Only commit if there are changes
 if git diff-index --quiet HEAD --; then
     echo "No changes to backup."
-    notify-send "No Backup" "No changes detected, nothing to sync." -i ~/.local/share/icons/YAMIS/apps/scalable/github-desktop.svg
+    notify-send -a "Dotfiles Backup Script" "No Backup" "No changes detected, nothing to sync." -i ~/.local/share/icons/YAMIS/apps/scalable/github-desktop.svg
 else
     echo "Changes detected. Pushing to GitHub..."
     git commit -m "Backup: $(date +'%Y-%m-%d %H:%M:%S')"
     git push origin main
-    notify-send "Backup Complete" "Dotfiles have been synced to GitHub." -i ~/.local/share/icons/YAMIS/apps/scalable/github-desktop.svg
+    notify-send -a "Dotfiles Backup Script" "Backup Complete" "Dotfiles have been synced to GitHub." -i ~/.local/share/icons/YAMIS/apps/scalable/github-desktop.svg
 fi

@@ -130,7 +130,7 @@ case "$CHOSEN" in
     apply_eco_tunables
     apply_eco_brightness
     write_lua "$ECO"
-    notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Eco Mode" -i battery-low
+    notify-send -a "Power Profiles Script" "Power Profile" "Switched to Eco Mode" -i battery-low
     ;;
 "$BAL_OPTION")
     powerprofilesctl set balanced
@@ -145,7 +145,7 @@ case "$CHOSEN" in
     restore_tunables
     restore_brightness
     apply_plugged_display
-    notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Balanced Mode" -i battery-medium
+    notify-send -a "Power Profiles Script" "Power Profile" "Switched to Balanced Mode" -i battery-medium
     ;;
 "$PERF_OPTION")
     powerprofilesctl set performance
@@ -155,6 +155,6 @@ case "$CHOSEN" in
     restore_tunables
     restore_brightness
     apply_plugged_display
-    notify-send -a "Custom Power Profiles" "Power Profile" "Switched to Performance Mode" -i battery-full
+    notify-send -a "Power Profiles Script" "Power Profile" "Switched to Performance Mode" -i battery-full
     ;;
 esac
