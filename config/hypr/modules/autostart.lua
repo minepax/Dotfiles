@@ -3,8 +3,7 @@
 --################
 
 hl.on("hyprland.start", function()
-	-- hl.exec_cmd("uwsm app -- waybar")
-	hl.exec_cmd("uwsm app -- hypridle")
+	hl.exec_cmd("hypridle")
 	hl.exec_cmd("hyprpm reload")
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")

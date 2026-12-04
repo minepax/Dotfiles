@@ -81,7 +81,7 @@ CHOICE=$(printf "%b" "$ENTRIES" | rofi -dmenu -i -show-icons -theme-str '
 for wall in "${WALLS[@]}"; do
     filename=$(basename "$wall")
     if [[ "${filename%.*}" == "$CHOICE" ]]; then
-        awww img --transition-type random --transition-fps 100 "$wall"
+        awww img --transition-type random --transition-fps 240 "$wall"
         break
     fi
 done
