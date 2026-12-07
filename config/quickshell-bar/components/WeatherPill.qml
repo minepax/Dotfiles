@@ -51,7 +51,7 @@ Rectangle {
 
   Process {
     id: switcherProc
-    command: ["bash", "-c", "~/.local/bin/rofi-location-switcher.sh"]
+    command: ["bash", "-c", "~/.local/bin/rofi-weather-location-switcher.sh"]
     onExited: {
       weatherProc.running = true;
     }
