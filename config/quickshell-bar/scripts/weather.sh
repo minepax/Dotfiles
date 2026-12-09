@@ -26,7 +26,7 @@ if [[ $? -ne 0 || -z "$weather_data" || "$weather_data" == *"toolate"* || "$weat
         # If API fails, serve the old cache
         cat "$CACHE_FILE"
     else
-        echo "{\"text\": \"󰤭  N/A\", \"tooltip\": \"Weather service limited\"}"
+        echo "{\"text\": \"󰤭   N/A\", \"tooltip\": \"Weather service limited\"}"
     fi
     exit 0
 fi
