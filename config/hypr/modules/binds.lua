@@ -2,7 +2,7 @@
 --## KEYBINDINGS ###
 --##################
 
-local main_mods = { "SUPER", "ALT_L" }
+local main_mods = { "SUPER" }
 
 local function dual_bind(key, action, opts)
   for _, mod in ipairs(main_mods) do
@@ -17,7 +17,7 @@ dual_bind("Return", hl.dsp.exec_cmd(terminal))
 dual_bind("E", hl.dsp.exec_cmd(fileManager))
 dual_bind("B", hl.dsp.exec_cmd(browser))
 dual_bind("grave", hl.dsp.exec_cmd(systemMonitor))
-hl.bind("ALT_L", hl.dsp.exec_cmd(appMenu), { release = true })
+dual_bind("SUPER_L", hl.dsp.exec_cmd(appMenu), { release = true })
 dual_bind("S", hl.dsp.exec_cmd(fileSearch))
 dual_bind("C", hl.dsp.exec_cmd(calculator))
 dual_bind("X", hl.dsp.exec_cmd(execScripts))
