@@ -44,7 +44,7 @@ case "$code" in
 143 | 248 | 260) icon="󰖑   " ;;                                                       # Fog/Mist
 176 | 263 | 266 | 293 | 296 | 299 | 302 | 305 | 308 | 353 | 356 | 359) icon="󰖗   " ;; # Rain
 200 | 386 | 389 | 392 | 395) icon="󰙾   " ;;                                           # Thunderstorm
-*) icon="   " ;;                                                                     # Default Cloudy
+*) icon="  " ;;                                                                      # Default Cloudy
 esac
 
 # Construct JSON
