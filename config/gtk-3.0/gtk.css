@@ -21,6 +21,10 @@
     font-weight: 600;
 }
 
+window.background {
+    background-color: transparent;
+}
+
 /* Active tab, and the toolbar underneath it */
 window.background.chromium {
     background-color: @theme_base_color;

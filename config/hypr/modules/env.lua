@@ -26,6 +26,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 --Nvidia
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+-- hl.env("AQ_DRM_DEVICES", "/dev/dri/by-path/pci-0000:00:02.0-card")
 hl.env("NVD_BACKEND", "direct")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
@@ -34,4 +35,3 @@ hl.env("XDG_SCREENSHOTS_DIR", "$HOME/Pictures/Screenshots")
 
 --MangoHUD
 hl.env("MANGOHUD_DLYSM", "1")
-
